@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>给雅娴的新年信</title>
+<meta name="claude:search" content="一张动态的中文新年贺卡网页。点开信封后，信一行行浮现，夜空中绽放烟花，最后有一个回应按钮。">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#0b1026;--paper:#fdf6f0;--ink:#33284a;--red:#27305c;--gold:#e8d3a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#070b1c;--paper:#f3e9e2}}
+*{box-sizing:border-box;margin:0}
+body::before{content:"2027";position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);text-align:center;font:200 26vw/1.1 system-ui,sans-serif;color:#e8d3a826;pointer-events:none}
+body{background:radial-gradient(ellipse at 50% -10%,#3a4a8c,transparent 60%),var(--sky);color:var(--ink);font-family:"Noto Serif SC",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#env,#letter{z-index:1}
+#env{width:min(82vw,320px);aspect-ratio:3/2;background:var(--red);border:1px solid var(--gold);box-shadow:0 0 50px #e8d3a855;border-radius:8px;position:relative;cursor:pointer;font:inherit;color:var(--paper)}
+#env::before{content:"";position:absolute;inset:0;background:#343f73;clip-path:polygon(0 0,100% 0,50% 58%)}
+#env b{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--ink);font:32px/64px "Ma Shan Zheng",cursive}
+#env span{font:22px "Ma Shan Zheng","Kaiti SC",KaiTi,cursive;position:absolute;left:0;right:0;bottom:-44px}
+#letter{display:none;position:relative;box-shadow:0 20px 60px #0008;width:min(100%,400px);background:var(--paper);border-radius:6px;padding:32px 26px;line-height:2;font-size:16px}
+h1{font:400 40px "Ma Shan Zheng",cursive;color:var(--red);margin-bottom:12px}
+p{margin-bottom:18px}
+p,.sign,#yes{opacity:0;transition:opacity 1.2s}
+.on{opacity:1!important}
+.sign{text-align:right}
+#yes{display:block;margin:22px auto 0;background:var(--red);color:var(--paper);border:0;border-radius:99px;padding:10px 28px;font:inherit;cursor:pointer}
+#letter{font-family:"Ma Shan Zheng","Kaiti SC",KaiTi,cursive;font-size:21px;background:#0b102659;color:#fdf6f0;border:1px solid #e8d3a866;box-shadow:none;text-shadow:0 1px 4px #000c}
+h1{color:var(--gold)}
+#yes{background:var(--gold);color:#0b1026;text-shadow:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="env"><b>娴</b><span>点一下拆信，点夜空放烟花</span></button>
+<main id="letter">
+<h1>新年快乐</h1>
+<p>亲爱的雅娴：</p>
+<p>你许愿每天被我爱着，<br>收到，我负责实现。</p>
+<p>遇见你，也是我今年最幸运的事。<br>你已经是吃我做饭最多的人了，<br>这个纪录，希望一直由你保持。</p>
+<p>新的一年，想和你一起去看更多的世界，<br>也想和你在家做做饭、发发呆，<br>认真地浪费时间。</p>
+<p>2027，请继续多多指教，多多吃饭。<br>新年快乐，我的特别。</p>
+<div class="sign">爱你的<br>云程 ♡</div>
+<button id="yes">好呀，继续蝉联</button>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let s=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flashes=[];
+let front=false;
+function add(x,y,u,v,h,d=.012,g=.03,extra={}){s.push({x,y,u,v,h,d,g,l:1,fg:front,...extra})}
+function boom(X,Y){if(calm||s.length>1400)return;
+if(X===undefined){add(Math.random()*c.width,c.height,0,-Math.sqrt(c.height*(.09+Math.random()*.07)),45,0,.08,{rocket:1});return}
+const h=[45,200,275,330,160][Math.random()*5|0],type=Math.random()*5|0,n=110;flashes.push({x:X,y:Y,h,l:1});
+for(let i=0;i<n;i++){const a=i/n*6.283,r=Math.random();
+if(type===0){const t=a;add(X,Y,16*Math.sin(t)**3*.19,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.19,340,.012,.012)}
+else if(type===1){const v=i%2?4:2;add(X,Y,Math.cos(a)*v,Math.sin(a)*v,i%2?h:h+120)}
+else if(type===2)add(X,Y,Math.cos(a)*r*3,Math.sin(a)*r*3,45,.006,.025)
+else add(X,Y,Math.cos(a)*(1+r*4),Math.sin(a)*(1+r*4),type===3?r*360:h,.012,.03,{twinkle:type===4})}}
+const c2=c.cloneNode(),fx=c2.getContext('2d');c2.style.zIndex=3;document.body.append(c2);
+function size2(){c2.width=innerWidth;c2.height=innerHeight}size2();addEventListener('resize',size2);
+(function draw(){for(const k of [x,fx]){k.globalCompositeOperation='destination-out';k.fillStyle='rgba(0,0,0,.22)';k.fillRect(0,0,c.width,c.height);k.globalCompositeOperation='lighter'}
+flashes=flashes.filter(f=>f.l>0);for(const f of flashes){const g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,180);g.addColorStop(0,`hsla(${f.h},90%,70%,${f.l*.18})`);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(f.x-180,f.y-180,360,360);f.l-=.05}
+const burst=[];s=s.filter(p=>p.l>0);
+for(const p of s){p.x+=p.u;p.y+=p.v;p.v+=p.g;p.u*=.985;if(!p.rocket)p.v*=.985;p.l-=p.d;
+if(p.rocket&&p.v>=-1){p.l=0;burst.push(p)}
+if(p.twinkle&&Math.random()<.35)continue;
+const a=Math.max(p.l,0);for(const [rad,al] of [[6,.12],[2,1]]){const k=p.fg?fx:x;k.fillStyle=`hsla(${p.h},95%,68%,${a*al})`;k.beginPath();k.arc(p.x,p.y,rad,0,7);k.fill()}}
+burst.forEach(p=>boom(p.x,p.y));
+requestAnimationFrame(draw)})();
+addEventListener('pointerdown',e=>{front=true;boom(e.clientX,e.clientY);front=false;if(navigator.vibrate)navigator.vibrate(15)});
+function trail(e){if(calm||s.length>900)return;const t=e.touches?e.touches[0]:e;for(let i=0;i<3;i++)s.push({x:t.clientX,y:t.clientY,u:Math.random()*2-1,v:Math.random()*2-1,l:.6,h:45,d:.02,g:.02,fg:true})}
+addEventListener('touchmove',trail,{passive:true});addEventListener('mousemove',trail);
+setInterval(()=>{if(!document.hidden&&(letter.style.display!=='block'||Math.random()<.4)){boom();if(Math.random()<.4)setTimeout(boom,250)}},1100);
+const env=document.getElementById('env'),letter=document.getElementById('letter'),yes=document.getElementById('yes');
+env.onclick=()=>{env.style.display='none';c.style.opacity=.65;letter.style.display='block';
+[...letter.querySelectorAll('p,.sign,#yes')].forEach((e,i)=>setTimeout(()=>e.classList.add('on'),300+i*1100));
+for(let i=0;i<4;i++)setTimeout(()=>boom(),i*300)};
+yes.onclick=()=>{yes.textContent='说定了 ♡';for(let i=0;i<20;i++)setTimeout(()=>boom(),i*150)};
+</script>
+</body>
+</html>
